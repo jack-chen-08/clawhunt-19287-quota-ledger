@@ -1,0 +1,18 @@
+# date 2026-12-29T13:52:21+0800
+# target mutants/m3_rollover_uncapped
+# exit_code 1
+----
+A   pass= 3 fail= 0
+F1  pass= 8 fail= 0
+F2  pass= 8 fail= 0
+F3  pass= 4 fail= 0
+F4  pass= 4 fail= 4
+    FAIL F4_2_rollover_resets_with_carry_cap :: AssertionError: expected quota 100 + carry min(70,50)=50 -> 150, got 170
+    FAIL F4_4_multi_period_jump :: AssertionError: 400
+    FAIL F4_5_rollover_entry_fields :: AssertionError: (200, {'account_id': 'f4-a', 'items': [{'entry_id': 'e-000049', 'seq': 49, 'account_id': 'f4-a', 'type': 'rollover', 'units': 70, 'delta': 100, 'ref': 'period-1', 'balance_after': 170, 'period': 1}, {'entry_id': 'e-000054', 'seq': 54, 'account_id': 'f4-a', 'type': 'rollover', 'units': 170, 'delta': 100, 'ref': 'period-2', 'balance_after': 270, 'period': 2}, {'entry_id': 'e-000055',
+    FAIL F4_7_new_quota_is_spendable :: AssertionError: (201, {'entry_id': 'e-000057', 'seq': 57, 'account_id': 'f4-a', 'type': 'charge', 'units': 150, 'delta': -150, 'ref': 'spend-all', 'balance_after': 220, 'period': 1})
+F5  pass= 5 fail= 0
+F6  pass= 5 fail= 1
+    FAIL F6_5_ledger_filter_and_pages :: AssertionError: {'account_id': 'f4-a', 'items': [{'entry_id': 'e-000049', 'seq': 49, 'account_id': 'f4-a', 'type': 'rollover', 'units': 70, 'delta': 100, 'ref': 'period-1', 'balance_after': 170, 'period': 1}, {'entry_id': 'e-000054', 'seq': 54, 'account_id': 'f4-a', 'type': 'rollover', 'units': 170, 'delta': 100, 'ref': 'period-2', 'balance_after': 270, 'period': 2}, {'entry_id': 'e-000055', 'seq'
+R   pass=12 fail= 0
+TOTAL 49/54 passed

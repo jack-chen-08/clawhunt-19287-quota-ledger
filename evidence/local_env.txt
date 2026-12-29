@@ -1,0 +1,7 @@
+# local_env · 19287 复跑环境（2026-12-29T13:58:26+08:00）
+uname: Linux 6.18.33.2-microsoft-standard-WSL2
+go: go version go1.26.8 linux/amd64
+python3: Python 3.13.18
+docker: unavailable（本机无 socket 权限，Dockerfile 仅静态校对）
+net: 包内无外部调用；verifier 只连 127.0.0.1 随机端口
+matrix: python3 04_verifier/run_matrix.py → 8 目标（starter 24/54, reference 54/54, alt_1 54/54, m1 47, m2 51, m3 49, m4 50, m5 53）

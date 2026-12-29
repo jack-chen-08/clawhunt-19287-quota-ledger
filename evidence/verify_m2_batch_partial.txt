@@ -1,0 +1,16 @@
+# date 2026-12-29T13:52:20+0800
+# target mutants/m2_batch_partial
+# exit_code 1
+----
+A   pass= 3 fail= 0
+F1  pass= 8 fail= 0
+F2  pass= 5 fail= 3
+    FAIL F2_2_batch_all_or_nothing_insufficient :: AssertionError: batch failure leaked writes on f2-a
+    FAIL F2_3_batch_unknown_account :: AssertionError: batch failure leaked writes on f2-a
+    FAIL F2_7_batch_frozen_account :: AssertionError: frozen batch leaked writes on f2-a
+F3  pass= 4 fail= 0
+F4  pass= 8 fail= 0
+F5  pass= 5 fail= 0
+F6  pass= 6 fail= 0
+R   pass=12 fail= 0
+TOTAL 51/54 passed

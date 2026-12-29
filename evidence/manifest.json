@@ -1,0 +1,722 @@
+{
+ "schema_version": "1.0",
+ "project": "19287 · 配额账本服务 quota —— Go 微服务功能开发题（困难，四态包）",
+ "scope_reviewed": {
+  "by": "梁文倩（no1）",
+  "at": "2026-12-29",
+  "report": "evidence/review_scope_20261229.md"
+ },
+ "rights_privacy_reviewed": {
+  "by": "梁文倩（no1）",
+  "at": "2026-12-29",
+  "report": "evidence/review_rights_20261229.md"
+ },
+ "files": [
+  {
+   "path": ".dockerignore",
+   "sha256": "5bd48a092d56c4b64e9d91b9f4ad546390a99a2a470c0d431514ac33ef909519"
+  },
+  {
+   "path": ".gitignore",
+   "sha256": "908227441e8677ab0860469cd31b1b1b0ba3fcf88e80218a0c5389c00cf69cde"
+  },
+  {
+   "path": "01_requirement/需求说明.md",
+   "sha256": "1007b28726677b23e315051e168f08b066fc5aa933928287b9349bb124cbd75d"
+  },
+  {
+   "path": "02_starter/README.md",
+   "sha256": "44837ab455ec685dcfbcbca019a1ec90b11d01591950b0e3bdf674c2a0d93c12"
+  },
+  {
+   "path": "02_starter/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "02_starter/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "02_starter/internal/quota/f_batch.go",
+   "sha256": "b6774c1d01c2b473443fb18bd85dd069796ad49ba8ef33223f2212f8544700aa"
+  },
+  {
+   "path": "02_starter/internal/quota/f_freeze.go",
+   "sha256": "2c8a6a0b3d7637ebdaced1cb4b3654287843647be2c333667dbd3ff575fd9de2"
+  },
+  {
+   "path": "02_starter/internal/quota/f_idem.go",
+   "sha256": "dfa256f85ff92a06c998e66fa968ef9faee0c63fb9581bfd2596c42b6f2c78c5"
+  },
+  {
+   "path": "02_starter/internal/quota/f_lock.go",
+   "sha256": "1ad24a8566d37faa7491e52219b106fe8b3bf3409db1826d333c17314a2c8039"
+  },
+  {
+   "path": "02_starter/internal/quota/f_rollover.go",
+   "sha256": "0e5a7445e8e95f1085f1aef4cc3e11b9e5f27e5d90efe4ec99cf3deb245495af"
+  },
+  {
+   "path": "02_starter/internal/quota/f_routes.go",
+   "sha256": "eb31045544af1b199591fe40bd5d8dda991fed980f3f1461d383ade6ab5fffee"
+  },
+  {
+   "path": "02_starter/internal/quota/f_summary.go",
+   "sha256": "6e91184a41d1bb603b514314fdc144c5f13c85c98f22a547d907ef38c8266934"
+  },
+  {
+   "path": "02_starter/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "02_starter/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "02_starter/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "02_starter/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "03_reference/tree/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "03_reference/tree/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/f_batch.go",
+   "sha256": "d04932f5732965f287d412c0da5a25a4e072d05dfdef1b2f154da8bc0d7631f8"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/f_freeze.go",
+   "sha256": "c3955599fbff8566e7981d1b1a725157c921e68d242b7264228924d0a120c479"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/f_idem.go",
+   "sha256": "374c57994b76b173c1aeaf67cc026ce416662019d2e6d8de04cfa05db37dc9ff"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/f_lock.go",
+   "sha256": "7e838450a168c28e860bb1ecc42e3a052b30fb84643e04b5cadf5a44ef627ad8"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/f_rollover.go",
+   "sha256": "fdceb2027b430f671fb4051512d06a6719d49400f3bf00e08fd0ea954708a960"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/f_routes.go",
+   "sha256": "12743643a10e8c2a030a053283dc90d1fcb87050d4878c7a1610a5546689e60e"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/f_summary.go",
+   "sha256": "cbd2899b446e82df224cf71c61ee5ac74bb7da2db76ad807e76da2e435eb85e2"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "03_reference/tree/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "04_verifier/rubric.md",
+   "sha256": "7373fa8014d535595f0d8cbd04ca4302ac5c22f8ced0d2a0752ac54af206b297"
+  },
+  {
+   "path": "04_verifier/run_matrix.py",
+   "sha256": "6743195795f40eaac5922ff46e1b52174d4418a468c0d5d1c0a14567e0d90ea0"
+  },
+  {
+   "path": "04_verifier/verifier.py",
+   "sha256": "c7c09725680d1511e526c2720e4e2783dc61618d6c90b329a41989570539fa8b"
+  },
+  {
+   "path": "05_license/LICENSE",
+   "sha256": "f6e87896e103a2bc669fdf4fb11f54c06eed7b236f94277e9c349b8105ef2043"
+  },
+  {
+   "path": "05_license/来源说明.md",
+   "sha256": "c9ffa39c6ce95400ff899411a57810ed53f2658cc81226e438416faba664a317"
+  },
+  {
+   "path": "Dockerfile",
+   "sha256": "7cda919d412346de625fa5ada3a95ca848a306fa71e8f0e712477e060e4a25f9"
+  },
+  {
+   "path": "PROVENANCE.md",
+   "sha256": "c955b1041cddf6c2c3b11d5cdd738959cc4491dd7660747f77f7eee37ca0f74a"
+  },
+  {
+   "path": "README.md",
+   "sha256": "6cd6a6e61c0a49e27cdf46008089222e020236fc1ea16dd8a93b642c9f895dd5"
+  },
+  {
+   "path": "RIGHTS.md",
+   "sha256": "ef250b975b8c4d3ff648782a3fce87be305fca7767cdfa50d0c50f5f05d8cfd1"
+  },
+  {
+   "path": "RUN_LOG.md",
+   "sha256": "595a1eafd885ac045fc6d102c1ff90534bcbadbbe5eda68aa0b5ca05beedf7a8"
+  },
+  {
+   "path": "SOURCES.md",
+   "sha256": "4b6e79c9b81ab9d9f1121965fe9a02cd6612805056412436e04b3598a644ba6c"
+  },
+  {
+   "path": "evidence/local_env.txt",
+   "sha256": "f20e633162199002a967c9df67f898939cc3853d3b2c01cbe205ab6d98b09f40"
+  },
+  {
+   "path": "evidence/mutant_matrix.txt",
+   "sha256": "ea39c9278d155584228b5cea5195b53c35cee8d169ba2dfe321dd945d32b8082"
+  },
+  {
+   "path": "evidence/review_rights_20261229.md",
+   "sha256": "0792f91bcf3e32123b1a41378c588bb53dcd6b4a35ade624d66b7992b7a23e25"
+  },
+  {
+   "path": "evidence/review_scope_20261229.md",
+   "sha256": "b2ebfb918f044a3ae8ba88bb38dfc31e9028240a7e941b51dba64077a9b8daee"
+  },
+  {
+   "path": "evidence/verify_alt_1.txt",
+   "sha256": "f481818ab9fdbfb773002bc144f5682f6245d398a4a9c91403c04abf99e9ed73"
+  },
+  {
+   "path": "evidence/verify_m1_idem_noop.txt",
+   "sha256": "a5f6205a475ca246b6a8d5b9231eb835f4ea1c1681f59099f511b2f0b165e25f"
+  },
+  {
+   "path": "evidence/verify_m2_batch_partial.txt",
+   "sha256": "aeb3cc442eddfce939739a219855292dbeead0ffa75173705c05dcb30f79cc6d"
+  },
+  {
+   "path": "evidence/verify_m3_rollover_uncapped.txt",
+   "sha256": "182b5870122209b710a64f924aa340b656fe46796e22b72007eb971b9d9d5c7d"
+  },
+  {
+   "path": "evidence/verify_m4_freeze_ignored.txt",
+   "sha256": "f8b32419942fa6d592b537df1aa16c8cce6e649cf83f0c05858e6f71909f9fdf"
+  },
+  {
+   "path": "evidence/verify_m5_summary_period.txt",
+   "sha256": "b7ba65dac15ce65c861b85f90f347bbe68220be24268ec59ee724d429137eaf1"
+  },
+  {
+   "path": "evidence/verify_reference.txt",
+   "sha256": "783c0a395abaa195b0d0401958abdb3eb05fc46b694682003354de198f61549e"
+  },
+  {
+   "path": "evidence/verify_starter.txt",
+   "sha256": "37ddf5f166bd09c7f9d2f31439e1da4a2a5212908de37c000f055cf204b398d9"
+  },
+  {
+   "path": "mutants/m1_idem_noop/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "mutants/m1_idem_noop/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/f_batch.go",
+   "sha256": "d04932f5732965f287d412c0da5a25a4e072d05dfdef1b2f154da8bc0d7631f8"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/f_freeze.go",
+   "sha256": "c3955599fbff8566e7981d1b1a725157c921e68d242b7264228924d0a120c479"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/f_idem.go",
+   "sha256": "35dd33ee0457462dd1773696097b90aa9f34bb6dfb78813a169f64ec169ba3c9"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/f_lock.go",
+   "sha256": "7e838450a168c28e860bb1ecc42e3a052b30fb84643e04b5cadf5a44ef627ad8"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/f_rollover.go",
+   "sha256": "fdceb2027b430f671fb4051512d06a6719d49400f3bf00e08fd0ea954708a960"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/f_routes.go",
+   "sha256": "12743643a10e8c2a030a053283dc90d1fcb87050d4878c7a1610a5546689e60e"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/f_summary.go",
+   "sha256": "cbd2899b446e82df224cf71c61ee5ac74bb7da2db76ad807e76da2e435eb85e2"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "mutants/m1_idem_noop/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "mutants/m2_batch_partial/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "mutants/m2_batch_partial/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/f_batch.go",
+   "sha256": "17f887505ccbb54dc3144aad879fced6065d786dfb637466e493a475e300c757"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/f_freeze.go",
+   "sha256": "c3955599fbff8566e7981d1b1a725157c921e68d242b7264228924d0a120c479"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/f_idem.go",
+   "sha256": "374c57994b76b173c1aeaf67cc026ce416662019d2e6d8de04cfa05db37dc9ff"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/f_lock.go",
+   "sha256": "7e838450a168c28e860bb1ecc42e3a052b30fb84643e04b5cadf5a44ef627ad8"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/f_rollover.go",
+   "sha256": "fdceb2027b430f671fb4051512d06a6719d49400f3bf00e08fd0ea954708a960"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/f_routes.go",
+   "sha256": "12743643a10e8c2a030a053283dc90d1fcb87050d4878c7a1610a5546689e60e"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/f_summary.go",
+   "sha256": "cbd2899b446e82df224cf71c61ee5ac74bb7da2db76ad807e76da2e435eb85e2"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "mutants/m2_batch_partial/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/f_batch.go",
+   "sha256": "d04932f5732965f287d412c0da5a25a4e072d05dfdef1b2f154da8bc0d7631f8"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/f_freeze.go",
+   "sha256": "c3955599fbff8566e7981d1b1a725157c921e68d242b7264228924d0a120c479"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/f_idem.go",
+   "sha256": "374c57994b76b173c1aeaf67cc026ce416662019d2e6d8de04cfa05db37dc9ff"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/f_lock.go",
+   "sha256": "7e838450a168c28e860bb1ecc42e3a052b30fb84643e04b5cadf5a44ef627ad8"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/f_rollover.go",
+   "sha256": "4977896c651fa12fae4548b3a1c52f02a10e05b5b14d0e0803a54ff916694546"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/f_routes.go",
+   "sha256": "12743643a10e8c2a030a053283dc90d1fcb87050d4878c7a1610a5546689e60e"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/f_summary.go",
+   "sha256": "cbd2899b446e82df224cf71c61ee5ac74bb7da2db76ad807e76da2e435eb85e2"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "mutants/m3_rollover_uncapped/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/f_batch.go",
+   "sha256": "d04932f5732965f287d412c0da5a25a4e072d05dfdef1b2f154da8bc0d7631f8"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/f_freeze.go",
+   "sha256": "f0e5497d1890e6918f1b45e679bd6aef426aeaa4a0062a3f200e296cd0b57623"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/f_idem.go",
+   "sha256": "374c57994b76b173c1aeaf67cc026ce416662019d2e6d8de04cfa05db37dc9ff"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/f_lock.go",
+   "sha256": "7e838450a168c28e860bb1ecc42e3a052b30fb84643e04b5cadf5a44ef627ad8"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/f_rollover.go",
+   "sha256": "fdceb2027b430f671fb4051512d06a6719d49400f3bf00e08fd0ea954708a960"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/f_routes.go",
+   "sha256": "12743643a10e8c2a030a053283dc90d1fcb87050d4878c7a1610a5546689e60e"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/f_summary.go",
+   "sha256": "cbd2899b446e82df224cf71c61ee5ac74bb7da2db76ad807e76da2e435eb85e2"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "mutants/m4_freeze_ignored/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "mutants/m5_summary_period/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "mutants/m5_summary_period/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/f_batch.go",
+   "sha256": "d04932f5732965f287d412c0da5a25a4e072d05dfdef1b2f154da8bc0d7631f8"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/f_freeze.go",
+   "sha256": "c3955599fbff8566e7981d1b1a725157c921e68d242b7264228924d0a120c479"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/f_idem.go",
+   "sha256": "374c57994b76b173c1aeaf67cc026ce416662019d2e6d8de04cfa05db37dc9ff"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/f_lock.go",
+   "sha256": "7e838450a168c28e860bb1ecc42e3a052b30fb84643e04b5cadf5a44ef627ad8"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/f_rollover.go",
+   "sha256": "fdceb2027b430f671fb4051512d06a6719d49400f3bf00e08fd0ea954708a960"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/f_routes.go",
+   "sha256": "12743643a10e8c2a030a053283dc90d1fcb87050d4878c7a1610a5546689e60e"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/f_summary.go",
+   "sha256": "ec98e015a11e14ab6a48a0857d4517205688b7b3910e58d033f78e74171d2699"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "mutants/m5_summary_period/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "scripts/build_manifest_19287.py",
+   "sha256": "17364f8f9ad5ad972769d883d8186ad1f45bdd1a2fb73f8047b81fc0a680af55"
+  },
+  {
+   "path": "scripts/gen_sha256sums.py",
+   "sha256": "30aec06088f8cad2e9d1c53bb3d0ec61934bd19e6e041c722db067cf7e9317c3"
+  },
+  {
+   "path": "scripts/seal_19287.py",
+   "sha256": "1558bcab981d2dd16dff2ed2ee7c6068ff48f3e11e081d9339ad19bc744b9017"
+  },
+  {
+   "path": "source-manifest.json",
+   "sha256": "9653f48ab4309bbb10ead7035575b71e130063f260e2b317a206e00c46264bd5"
+  },
+  {
+   "path": "variants/alt_1/cmd/api/main.go",
+   "sha256": "809ad96e8de81a8bd654bbcc44ec16040f03adee240b8768f6eedd600779293a"
+  },
+  {
+   "path": "variants/alt_1/go.mod",
+   "sha256": "8f72098655351281216643081807812184f860b11325c17c314970df5ccac117"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/f_batch.go",
+   "sha256": "75c96cfd033b6ebda8c62df48360915e0f5826ce2048c295eb356de8e7b176a1"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/f_freeze.go",
+   "sha256": "c3955599fbff8566e7981d1b1a725157c921e68d242b7264228924d0a120c479"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/f_idem.go",
+   "sha256": "a7cf64a70e6d95db8d155b39fef43ad61130fc7fa3737c594f0a9bef3578bfc0"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/f_lock.go",
+   "sha256": "a4c2864df39d70f61aba18bf9e3b919c678c8639320e79fe04078c462af36639"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/f_rollover.go",
+   "sha256": "fdceb2027b430f671fb4051512d06a6719d49400f3bf00e08fd0ea954708a960"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/f_routes.go",
+   "sha256": "12743643a10e8c2a030a053283dc90d1fcb87050d4878c7a1610a5546689e60e"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/f_summary.go",
+   "sha256": "cbd2899b446e82df224cf71c61ee5ac74bb7da2db76ad807e76da2e435eb85e2"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/http.go",
+   "sha256": "89d93b8a78830ee6ae30b47e63cb93ae8d8643abb3240a3fa5209ff0337f3026"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/service.go",
+   "sha256": "1531a5ddcb4e3ff7ceb71c7106be792c046c05910afd0c953f0c5aa85775dc9b"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/store.go",
+   "sha256": "aadb77f25b49840b23acdf08349973942cb8ab2d1afb60590a84009606475835"
+  },
+  {
+   "path": "variants/alt_1/internal/quota/types.go",
+   "sha256": "b172cf5ece6c08ce25f7812cce338f17b16e87c5d50d9a843c1d652635343666"
+  },
+  {
+   "path": "verify_sources.py",
+   "sha256": "59247c7b4051d00df35c35132a5e9e28e105ad5f36e13e5ed18f052f1f629aa7"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "C01",
+   "requirement": "一、回归：既有接口（开账户/入账/扣减/账本分页）行为不被改动（R-01..R-12 全绿）",
+   "check": "python3 04_verifier/verifier.py --target 03_reference/tree（R 组 12 条）",
+   "status": "PASS",
+   "observed_result": "R 组 12 条全过；reference 总 54/54，exit 0；starter R 组 12/12 也过（回归面不依赖缺陷位）",
+   "evidence": [
+    {
+     "path": "evidence/verify_reference.txt",
+     "locator": "line 12 (R pass=12 fail= 0)"
+    },
+    {
+     "path": "evidence/verify_starter.txt",
+     "locator": "R 组节"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "requirement": "二、扣减幂等：同 key 回放同回执不二次扣；同 key 异载荷 409；异 key 不拦；并发同 key 单写",
+   "check": "04_verifier/verifier.py F1 组 8 条 + F3_3",
+   "status": "PASS",
+   "observed_result": "reference 与 alt_1 均 54/54；m1_idem_noop 红 F1_2 F1_3 F1_4 F1_5 F1_7 F2_6 F3_3（47/54）；starter 红 F1 5 条",
+   "evidence": [
+    {
+     "path": "evidence/mutant_matrix.txt",
+     "locator": "line 6 (m1_idem_noop)"
+    },
+    {
+     "path": "evidence/verify_reference.txt",
+     "locator": "line 6 (F1 pass= 8 fail= 0)"
+    },
+    {
+     "path": "evidence/verify_m1_idem_noop.txt",
+     "locator": "F1 节 + 末行 TOTAL 47/54"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "requirement": "三、批量扣减原子：全成或全败、余额不足/未知账户/重复账户 4xx、回执有序、幂等",
+   "check": "04_verifier/verifier.py F2 组 8 条",
+   "status": "PASS",
+   "observed_result": "reference F2 8/8；m2_batch_partial 红 F2_2 F2_3 F2_7（51/54）；starter F2 0/8",
+   "evidence": [
+    {
+     "path": "evidence/mutant_matrix.txt",
+     "locator": "line 7 (m2_batch_partial)"
+    },
+    {
+     "path": "evidence/verify_reference.txt",
+     "locator": "line 7 (F2 pass= 8 fail= 0)"
+    },
+    {
+     "path": "evidence/verify_m2_batch_partial.txt",
+     "locator": "末行 TOTAL 51/54"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "requirement": "四、并发防透支：多线程同 key 只写一笔；跨账户并发扣减不超支（余额不为负）",
+   "check": "04_verifier/verifier.py F3 组 4 条（50 线程同 key、多账户并发批）",
+   "status": "PASS",
+   "observed_result": "reference F3 4/4；starter 红 F3_3/F3_4；m1 同时红 F3_3",
+   "evidence": [
+    {
+     "path": "evidence/verify_reference.txt",
+     "locator": "line 8 (F3 pass= 4 fail= 0)"
+    },
+    {
+     "path": "evidence/verify_starter.txt",
+     "locator": "F3 节"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "requirement": "五、周期结转：到期按 carry_cap 上界结转、重复结转幂等、跨多周期跳跃、新额度可花",
+   "check": "04_verifier/verifier.py F4 组 8 条（逻辑时钟注入 POST /v1/admin/clock）",
+   "status": "PASS",
+   "observed_result": "reference F4 8/8；m3_rollover_uncapped 红 F4_2 F4_4 F4_5 F4_7 + F6_5（49/54）；starter F4 2/8",
+   "evidence": [
+    {
+     "path": "evidence/mutant_matrix.txt",
+     "locator": "line 8 (m3_rollover_uncapped)"
+    },
+    {
+     "path": "evidence/verify_reference.txt",
+     "locator": "line 9 (F4 pass= 8 fail= 0)"
+    },
+    {
+     "path": "evidence/verify_m3_rollover_uncapped.txt",
+     "locator": "末行 TOTAL 49/54"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "requirement": "六、账户冻结：冻结后拒扣减、仍可入账（credit）、解冻后恢复扣减；冻结账户批量扣 4xx",
+   "check": "04_verifier/verifier.py F5 组 5 条",
+   "status": "PASS",
+   "observed_result": "reference F5 5/5；m4_freeze_ignored 红 F5_2 F5_3 F5_4 + F2_7（50/54）",
+   "evidence": [
+    {
+     "path": "evidence/mutant_matrix.txt",
+     "locator": "line 9 (m4_freeze_ignored)"
+    },
+    {
+     "path": "evidence/verify_reference.txt",
+     "locator": "line 10 (F5 pass= 5 fail= 0)"
+    },
+    {
+     "path": "evidence/verify_m4_freeze_ignored.txt",
+     "locator": "末行 TOTAL 50/54"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "requirement": "七、汇总与账本对账：summary 字段齐、balance 与账本一致、计数器正确、used 跨周期归零、账本过滤分页",
+   "check": "04_verifier/verifier.py F6 组 6 条",
+   "status": "PASS",
+   "observed_result": "reference F6 6/6；m5_summary_period 红 F6_4（53/54）",
+   "evidence": [
+    {
+     "path": "evidence/mutant_matrix.txt",
+     "locator": "line 10 (m5_summary_period)"
+    },
+    {
+     "path": "evidence/verify_reference.txt",
+     "locator": "line 11 (F6 pass= 6 fail= 0)"
+    },
+    {
+     "path": "evidence/verify_m5_summary_period.txt",
+     "locator": "末行 TOTAL 53/54"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "requirement": "八、反规避（A 组）：断言不靠单一实现；参考解与另一套等价实现（全局互斥版 alt_1）同分；starter 不送分",
+   "check": "04_verifier/run_matrix.py 八目标矩阵（同一支 verifier 跑全部目标）",
+   "status": "PASS",
+   "observed_result": "starter 24/54、reference 54/54、alt_1 54/54、m1 47、m2 51、m3 49、m4 50、m5 53；alt_1 与 reference 断言级一致",
+   "evidence": [
+    {
+     "path": "evidence/mutant_matrix.txt",
+     "locator": "lines 3-10（八目标全表）"
+    },
+    {
+     "path": "evidence/verify_alt_1.txt",
+     "locator": "末行 TOTAL 54/54"
+    },
+    {
+     "path": "evidence/local_env.txt",
+     "locator": "lines 1-6（环境与命令）"
+    }
+   ]
+  }
+ ]
+}

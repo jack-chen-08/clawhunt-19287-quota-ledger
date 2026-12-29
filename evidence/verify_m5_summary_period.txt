@@ -1,0 +1,14 @@
+# date 2026-12-29T13:52:23+0800
+# target mutants/m5_summary_period
+# exit_code 1
+----
+A   pass= 3 fail= 0
+F1  pass= 8 fail= 0
+F2  pass= 8 fail= 0
+F3  pass= 4 fail= 0
+F4  pass= 8 fail= 0
+F5  pass= 5 fail= 0
+F6  pass= 5 fail= 1
+    FAIL F6_4_used_period_resets_across_period :: AssertionError: (180, [{'entry_id': 'e-000048', 'seq': 48, 'account_id': 'f4-a', 'type': 'charge', 'units': 30, 'delta': -30, 'ref': 'use', 'balance_after': 70, 'period': 0}])
+R   pass=12 fail= 0
+TOTAL 53/54 passed

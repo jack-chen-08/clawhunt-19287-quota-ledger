@@ -1,0 +1,17 @@
+# date 2026-12-29T13:52:22+0800
+# target mutants/m4_freeze_ignored
+# exit_code 1
+----
+A   pass= 3 fail= 0
+F1  pass= 8 fail= 0
+F2  pass= 7 fail= 1
+    FAIL F2_7_batch_frozen_account :: AssertionError: (201, {'balances': {'f2-a': 86, 'f2-c': 69}, 'batch_id': 'b-000003', 'entries': [{'entry_id': 'e-000019', 'seq': 19, 'account_id': 'f2-a', 'type': 'charge', 'units': 1, 'delta': -1, 'ref': 'batch-7', 'balance_after': 86, 'period': 0}, {'entry_id': 'e-000020', 'seq': 20, 'account_id': 'f2-c', 'type': 'charge', 'units': 1, 'delta': -1, 'ref': 'batch-7', 'balance_after': 69, 'period':
+F3  pass= 4 fail= 0
+F4  pass= 8 fail= 0
+F5  pass= 2 fail= 3
+    FAIL F5_2_frozen_rejects_charge :: AssertionError: (201, {'entry_id': 'e-000059', 'seq': 59, 'account_id': 'f5-a', 'type': 'charge', 'units': 1, 'delta': -1, 'ref': 'x', 'balance_after': 99, 'period': 0})
+    FAIL F5_3_frozen_accepts_credit :: AssertionError: 
+    FAIL F5_4_unfreeze_restores_charge :: AssertionError: (201, {'entry_id': 'e-000061', 'seq': 61, 'account_id': 'f5-a', 'type': 'charge', 'units': 5, 'delta': -5, 'ref': 'ok', 'balance_after': 99, 'period': 0})
+F6  pass= 6 fail= 0
+R   pass=12 fail= 0
+TOTAL 50/54 passed

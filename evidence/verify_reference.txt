@@ -1,0 +1,13 @@
+# date 2026-12-29T13:52:18+0800
+# target 03_reference/tree
+# exit_code 0
+----
+A   pass= 3 fail= 0
+F1  pass= 8 fail= 0
+F2  pass= 8 fail= 0
+F3  pass= 4 fail= 0
+F4  pass= 8 fail= 0
+F5  pass= 5 fail= 0
+F6  pass= 6 fail= 0
+R   pass=12 fail= 0
+TOTAL 54/54 passed

@@ -1,0 +1,19 @@
+# date 2026-12-29T13:52:20+0800
+# target mutants/m1_idem_noop
+# exit_code 1
+----
+A   pass= 3 fail= 0
+F1  pass= 3 fail= 5
+    FAIL F1_2_replay_same_key :: AssertionError: (201, {'entry_id': 'e-000006', 'seq': 6, 'account_id': 'f1-acct', 'type': 'credit', 'units': 10, 'delta': 10, 'ref': 'top', 'balance_after': 120, 'period': 0})
+    FAIL F1_3_replay_no_double_write :: AssertionError: 120
+    FAIL F1_4_conflict_same_key_diff_payload :: AssertionError: (201, {'entry_id': 'e-000007', 'seq': 7, 'account_id': 'f1-acct', 'type': 'credit', 'units': 11, 'delta': 11, 'ref': 'top', 'balance_after': 131, 'period': 0})
+    FAIL F1_5_conflict_same_key_other_endpoint :: AssertionError: (201, {'entry_id': 'e-000008', 'seq': 8, 'account_id': 'f1-acct', 'type': 'charge', 'units': 10, 'delta': -10, 'ref': 'top', 'balance_after': 121, 'period': 0})
+F2  pass= 7 fail= 1
+    FAIL F2_6_batch_idempotent :: AssertionError: (201, {'balances': {'f2-a': 84, 'f2-b': 72}, 'batch_id': 'b-000003', 'entries': [{'entry_id': 'e-000022', 'seq': 22, 'account_id': 'f2-a', 'type': 'charge', 'units': 3, 'delta': -3, 'ref': 'batch-6', 'balance_after': 84, 'period': 0}, {'entry_id': 'e-000023', 'seq': 23, 'account_id': 'f2-b', 'type': 'charge', 'units': 4, 'delta': -4, 'ref': 'batch-6', 'balance_after': 72, 'period':
+F3  pass= 3 fail= 1
+    FAIL F3_3_concurrent_same_key_single_write :: AssertionError: {'e-000052', 'e-000046', 'e-000051', 'e-000053', 'e-000055', 'e-000047', 'e-000050', 'e-000049', 'e-000048', 'e-000054'}
+F4  pass= 8 fail= 0
+F5  pass= 5 fail= 0
+F6  pass= 6 fail= 0
+R   pass=12 fail= 0
+TOTAL 47/54 passed

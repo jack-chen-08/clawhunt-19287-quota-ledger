@@ -1,0 +1,35 @@
+# date 2026-12-29T13:52:17+0800
+# target 02_starter
+# exit_code 1
+----
+A   pass= 2 fail= 1
+    FAIL A2_summary_agrees_with_ledger :: AssertionError: ('f1-acct', 404)
+F1  pass= 3 fail= 5
+    FAIL F1_2_replay_same_key :: AssertionError: (201, {'entry_id': 'e-000006', 'seq': 6, 'account_id': 'f1-acct', 'type': 'credit', 'units': 10, 'delta': 10, 'ref': 'top', 'balance_after': 120, 'period': 0})
+    FAIL F1_3_replay_no_double_write :: AssertionError: 120
+    FAIL F1_4_conflict_same_key_diff_payload :: AssertionError: (201, {'entry_id': 'e-000007', 'seq': 7, 'account_id': 'f1-acct', 'type': 'credit', 'units': 11, 'delta': 11, 'ref': 'top', 'balance_after': 131, 'period': 0})
+    FAIL F1_5_conflict_same_key_other_endpoint :: AssertionError: (201, {'entry_id': 'e-000008', 'seq': 8, 'account_id': 'f1-acct', 'type': 'charge', 'units': 10, 'delta': -10, 'ref': 'top', 'balance_after': 121, 'period': 0})
+F2  pass= 0 fail= 8
+    FAIL F2_1_batch_ok :: AssertionError: (404, {'code': 'NOT_FOUND', 'reason': 'no such route: /v1/charge:batch'})
+    FAIL F2_2_batch_all_or_nothing_insufficient :: AssertionError: (404, {'code': 'NOT_FOUND', 'reason': 'no such route: /v1/charge:batch'})
+    FAIL F2_3_batch_unknown_account :: AssertionError: (404, {'code': 'NOT_FOUND', 'reason': 'no such route: /v1/charge:batch'})
+    FAIL F2_4_batch_duplicate_account :: AssertionError: (404, {'code': 'NOT_FOUND', 'reason': 'no such route: /v1/charge:batch'})
+F3  pass= 2 fail= 2
+    FAIL F3_3_concurrent_same_key_single_write :: AssertionError: {'e-000040', 'e-000043', 'e-000039', 'e-000044', 'e-000047', 'e-000046', 'e-000042', 'e-000048', 'e-000041', 'e-000045'}
+    FAIL F3_4_concurrent_batches :: AssertionError: expected 4 batches to succeed, got 0
+F4  pass= 2 fail= 6
+    FAIL F4_2_rollover_resets_with_carry_cap :: AssertionError: 0
+    FAIL F4_3_rollover_is_idempotent :: AssertionError: (404, {'code': 'NOT_FOUND', 'reason': 'no such route: /v1/accounts/f4-a/summary'})
+    FAIL F4_4_multi_period_jump :: AssertionError: 3 crossed periods must produce 3 rollover entries, got 0
+    FAIL F4_5_rollover_entry_fields :: AssertionError: (200, {'account_id': 'f4-a', 'items': [], 'page': 1, 'page_size': 10, 'pages': 0, 'total': 0})
+F5  pass= 2 fail= 3
+    FAIL F5_2_frozen_rejects_charge :: AssertionError: (201, {'entry_id': 'e-000055', 'seq': 55, 'account_id': 'f5-a', 'type': 'charge', 'units': 1, 'delta': -1, 'ref': 'x', 'balance_after': 99, 'period': 0})
+    FAIL F5_3_frozen_accepts_credit :: AssertionError: 
+    FAIL F5_4_unfreeze_restores_charge :: AssertionError: (201, {'entry_id': 'e-000057', 'seq': 57, 'account_id': 'f5-a', 'type': 'charge', 'units': 5, 'delta': -5, 'ref': 'ok', 'balance_after': 99, 'period': 0})
+F6  pass= 1 fail= 5
+    FAIL F6_1_summary_fields :: AssertionError: (404, {'code': 'NOT_FOUND', 'reason': 'no such route: /v1/accounts/f5-a/summary'})
+    FAIL F6_2_summary_balance_matches_ledger :: KeyError: 'balance'
+    FAIL F6_3_summary_counters :: KeyError: 'entries_total'
+    FAIL F6_4_used_period_resets_across_period :: AssertionError: (404, {'code': 'NOT_FOUND', 'reason': 'no such route: /v1/accounts/f4-a/summary'})
+R   pass=12 fail= 0
+TOTAL 24/54 passed
